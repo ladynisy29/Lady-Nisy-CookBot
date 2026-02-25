@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm, food-friendly palette */
+    --background: 35 30% 97%;
+    --foreground: 25 20% 15%;
+
+    --card: 35 40% 99%;
+    --card-foreground: 25 20% 15%;
+
+    --popover: 35 40% 99%;
+    --popover-foreground: 25 20% 15%;
+
+    /* Terracotta/Burnt Orange primary */
+    --primary: 18 76% 55%;
+    --primary-foreground: 35 40% 99%;
+
+    /* Warm beige secondary */
+    --secondary: 35 25% 92%;
+    --secondary-foreground: 25 20% 25%;
+
+    /* Soft muted tones */
+    --muted: 35 20% 94%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Fresh sage green accent */
+    --accent: 142 35% 45%;
+    --accent-foreground: 35 40% 99%;
+
+    /* Warm destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 35 40% 99%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 18 76% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors for the app */
+    --success: 142 45% 42%;
+    --success-foreground: 35 40% 99%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 25 20% 15%;
+
+    /* Ingredient tag colors */
+    --tag: 142 30% 92%;
+    --tag-foreground: 142 35% 30%;
+
+    /* Missing ingredient */
+    --missing: 35 30% 90%;
+    --missing-foreground: 25 15% 50%;
+
+    /* Hero gradient */
+    --hero-gradient-start: 18 76% 55%;
+    --hero-gradient-end: 25 70% 45%;
+
+    --sidebar-background: 35 30% 97%;
+    --sidebar-foreground: 25 20% 25%;
+    --sidebar-primary: 18 76% 55%;
+    --sidebar-primary-foreground: 35 40% 99%;
+    --sidebar-accent: 142 35% 45%;
+    --sidebar-accent-foreground: 35 40% 99%;
+    --sidebar-border: 35 20% 88%;
+    --sidebar-ring: 18 76% 55%;
+  }
+
+  .dark {
+    --background: 25 20% 10%;
+    --foreground: 35 30% 95%;
+
+    --card: 25 18% 14%;
+    --card-foreground: 35 30% 95%;
+
+    --popover: 25 18% 14%;
+    --popover-foreground: 35 30% 95%;
+
+    --primary: 18 76% 58%;
+    --primary-foreground: 25 20% 10%;
+
+    --secondary: 25 15% 20%;
+    --secondary-foreground: 35 30% 90%;
+
+    --muted: 25 15% 18%;
+    --muted-foreground: 35 20% 60%;
+
+    --accent: 142 35% 50%;
+    --accent-foreground: 25 20% 10%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 35 30% 95%;
+
+    --border: 25 15% 22%;
+    --input: 25 15% 22%;
+    --ring: 18 76% 58%;
+
+    --success: 142 45% 48%;
+    --success-foreground: 25 20% 10%;
+    
+    --tag: 142 25% 20%;
+    --tag-foreground: 142 35% 70%;
+
+    --missing: 25 15% 25%;
+    --missing-foreground: 35 20% 60%;
+
+    --sidebar-background: 25 20% 10%;
+    --sidebar-foreground: 35 30% 90%;
+    --sidebar-primary: 18 76% 58%;
+    --sidebar-primary-foreground: 25 20% 10%;
+    --sidebar-accent: 142 35% 50%;
+    --sidebar-accent-foreground: 25 20% 10%;
+    --sidebar-border: 25 15% 22%;
+    --sidebar-ring: 18 76% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Staggered animation delays */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
